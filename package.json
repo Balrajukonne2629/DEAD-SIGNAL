@@ -1,0 +1,30 @@
+{
+  "name": "dead-signal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DEAD SIGNAL - THE STATION IS LYING. Real-time multiplayer cooperative chaos game.",
+  "scripts": {
+    "dev:client": "vite --config client/vite.config.js",
+    "dev:server": "node --watch server/index.js",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node server/index.js",
+    "test": "node --test tests/plan.test.js tests/rooms.test.js tests/game.test.js tests/anomaly.test.js tests/transport.test.js",
+    "test:one": "node --test",
+    "test:browser": "npm run build && node --test \"tests/browser.test.js\"",
+    "test:all": "npm test && npm run test:browser"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "playwright": "^1.64.0",
+    "vite": "^8.3.4"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

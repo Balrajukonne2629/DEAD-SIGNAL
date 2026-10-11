@@ -1,0 +1,26 @@
+import { chromium } from 'playwright';
+const T = 'http://127.0.0.1:3000';
+const b = await chromium.launch();
+const mk = async () => { const c = await b.newContext({ viewport: { width: 1440, height: 1000 } }); return await c.newPage(); };
+const A = await mk(), B = await mk();
+await A.goto(T, { waitUntil: 'networkidle' });
+await A.getByRole('button', { name: /create room/i }).first().click(); await A.waitForSelector('.modal');
+await A.getByLabel('Display name').fill('RIPLEY');
+await A.locator('.modal').getByRole('button', { name: /^create room$/i }).click(); await A.waitForSelector('.code-chip');
+const code = (await A.locator('.code-chip .code').innerText()).trim();
+await B.goto(T, { waitUntil: 'networkidle' });
+await B.getByRole('button', { name: /join with code/i }).first().click(); await B.waitForSelector('.modal');
+await B.getByLabel('Display name').fill('DALLAS'); await B.getByLabel('Room code').fill(code);
+await B.locator('.modal').getByRole('button', { name: /^join room$/i }).click(); await B.waitForSelector('.code-chip');
+await A.getByRole('button', { name: /mark ready/i }).click();
+await B.getByRole('button', { name: /mark ready/i }).click();
+await A.waitForFunction(() => /START\s*ROUND/i.test(document.body.innerText), null, { timeout: 8000 });
+await A.locator('button', { hasText: /START\s*ROUND/i }).click();
+for (let i = 0; i < 25; i++) { await A.waitForTimeout(800); if (await A.locator('.reading').count() > 0) break; }
+await A.waitForTimeout(600);
+await A.locator('.manual-acc summary').click();
+await A.waitForTimeout(400);
+await A.locator('.side').screenshot({ path: 'docs/shots/26-manual-chips.png' });
+await A.screenshot({ path: 'docs/shots/16-live-A-full.png', fullPage: true });
+console.log('manual shots done');
+await b.close();
