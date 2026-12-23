@@ -7,6 +7,12 @@ from a single console — communication is the mechanic.
 
 Version 1.0.0 · fully cooperative, no mandatory traitor.
 
+## Handshake AI submission
+
+This project is presented as a Handshake AI submission. Its submission context is the
+playable cooperative browser game described here: players coordinate across private
+consoles to diagnose and repair station systems during a timed round.
+
 ---
 
 ## What is real here
@@ -26,6 +32,18 @@ This is a working multiplayer game, not a mockup:
 - **Constraint-solved rounds** (`shared/plan.js`): every generated round is guaranteed to
   have exactly one matching fault per critical system, cross-console signatures and
   cross-console repair values. Verified over thousands of seeds.
+
+## Gameplay demonstration
+
+The repository includes `scripts/demogame.mjs` and a screenshot sequence from a played
+three-browser-session demo. The acceptance ledger records one completed run: round HUF9P
+ended with **STATION SAVED** in about 33 seconds, with a score of 4771, integrity 97/100,
+efficiency 100%, and awards computed from the recorded game events. This is an example
+run, not a promise of the same outcome in every game.
+
+| Anomaly during play | A system change visible from another console | Demo result |
+|---|---|---|
+| ![Control-swap anomaly during the demo](docs/shots/21-demo-anomaly.png) | ![GRID LOAD HIGH effect visible to another player](docs/shots/23-demo-gridhigh-other.png) | ![Completed demo results](docs/shots/25-demo-results.png) |
 
 ## Run it
 
